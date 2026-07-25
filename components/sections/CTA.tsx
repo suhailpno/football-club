@@ -96,7 +96,7 @@ export default function CTA() {
               transition={{ delay: 0.45, duration: 0.6 }}
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
-              <Button variant="primary" size="lg" className="neon-glow-md">
+              <Button variant="primary" size="lg" className="neon-glow-md" onClick={handleWhatsApp}>
                 Book Free Trial Now <ArrowRight className="w-4 h-4" />
               </Button>
               <Button
@@ -109,6 +109,7 @@ export default function CTA() {
                 WhatsApp Us
               </Button>
             </motion.div>
+
 
             {/* Trust microtext */}
             <motion.div

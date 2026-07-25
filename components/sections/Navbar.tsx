@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Zap } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 
@@ -36,38 +37,36 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-16 sm:h-20">
             {/* Logo */}
             <div className="flex items-center gap-3 sm:gap-4">
-              <motion.a
-                href="/"
-                className="group shrink-0"
+              <motion.div
+                className="group shrink-0 cursor-pointer"
                 whileHover={{ scale: 1.02 }}
               >
-                <div className="relative w-11 h-11 sm:w-14 sm:h-14 flex items-center justify-center rounded-full bg-surface overflow-hidden border border-accent/30 shadow-[0_0_15px_rgba(95,194,211,0.3)] group-hover:shadow-[0_0_25px_rgba(95,194,211,0.8)] group-hover:scale-105 transition-all duration-300">
+                <Link href="/" className="relative w-11 h-11 sm:w-14 sm:h-14 flex items-center justify-center rounded-full bg-surface overflow-hidden border border-accent/30 shadow-[0_0_15px_rgba(95,194,211,0.3)] group-hover:shadow-[0_0_25px_rgba(95,194,211,0.8)] group-hover:scale-105 transition-all duration-300">
                   <div className="absolute inset-0 bg-accent/10 group-hover:bg-accent/20 transition-colors rounded-full" />
                   <Image src="/logo.png" alt="Absolute Football Academy Logo" fill className="object-contain p-1 z-10" />
-
-                </div>
-              </motion.a>
+                </Link>
+              </motion.div>
 
               <div className="flex flex-col justify-center">
-                <motion.a href="/" className="flex flex-col leading-none">
+                <Link href="/" className="flex flex-col leading-none">
                   <span className="text-white font-black text-[16px] sm:text-2xl tracking-wider">
                     ABSOLUTE
                   </span>
                   <span className="text-[#20CFFF] font-black text-[7px] sm:text-sm tracking-[0.1em] sm:tracking-[0.15em] mt-0.5">
                     FOOTBALL ACADEMY
                   </span>
-                </motion.a>
+                </Link>
               </div>
             </div>
 
             <div className="flex items-center gap-3 sm:gap-6">
                 {/* Desktop Links */}
                 <div className="hidden lg:flex items-center gap-6">
-                  <a href="/about" className="text-white/80 hover:text-accent text-xs font-display font-bold uppercase tracking-widest transition-colors">About</a>
-                  <a href="/reviews" className="text-white/80 hover:text-accent text-xs font-display font-bold uppercase tracking-widest transition-colors">Reviews</a>
-                  <a href="/gallery" className="text-white/80 hover:text-accent text-xs font-display font-bold uppercase tracking-widest transition-colors">Gallery</a>
-                  <a href="/faq" className="text-white/80 hover:text-accent text-xs font-display font-bold uppercase tracking-widest transition-colors">FAQ</a>
-                  <a href="/sponsors" className="text-white/80 hover:text-accent text-xs font-display font-bold uppercase tracking-widest transition-colors">Sponsors</a>
+                  <Link href="/about" className="text-white/80 hover:text-accent text-xs font-display font-bold uppercase tracking-widest transition-colors">About</Link>
+                  <Link href="/reviews" className="text-white/80 hover:text-accent text-xs font-display font-bold uppercase tracking-widest transition-colors">Reviews</Link>
+                  <Link href="/gallery" className="text-white/80 hover:text-accent text-xs font-display font-bold uppercase tracking-widest transition-colors">Gallery</Link>
+                  <Link href="/faq" className="text-white/80 hover:text-accent text-xs font-display font-bold uppercase tracking-widest transition-colors">FAQ</Link>
+                  <Link href="/sponsors" className="text-white/80 hover:text-accent text-xs font-display font-bold uppercase tracking-widest transition-colors">Sponsors</Link>
                 </div>
 
                 {/* Mobile CTA (and Desktop CTA) */}
@@ -75,6 +74,10 @@ export default function Navbar() {
                   <Button
                     variant="primary"
                     className="bg-accent hover:bg-accent-dim text-background font-display font-black uppercase tracking-wider text-[11px] sm:text-[13px] px-4 py-2 sm:px-8 sm:py-3 rounded-full shadow-[0_0_20px_rgba(95,194,211,0.4)] border-none transition-all duration-300 h-auto min-h-0"
+                    onClick={() => {
+                      const url = `https://wa.me/6589160656?text=${encodeURIComponent("Welcome to Absolute Football Academy. Ready to take your game to the Absolute Standard?")}`;
+                      window.open(url, "_blank", "noopener,noreferrer");
+                    }}
                   >
                     FREE TRIAL
                   </Button>
@@ -102,26 +105,27 @@ export default function Navbar() {
               className="lg:hidden overflow-hidden bg-background/95 backdrop-blur-xl border-t border-accent/10"
             >
               <div className="flex flex-col px-6 py-6 gap-6 items-center">
-                <a href="/about" className="text-white hover:text-accent text-sm font-display font-bold uppercase tracking-widest transition-colors">
+                <Link href="/about" onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-accent text-sm font-display font-bold uppercase tracking-widest transition-colors">
                   About
-                </a>
-                <a href="/reviews" className="text-white hover:text-accent text-sm font-display font-bold uppercase tracking-widest transition-colors">
+                </Link>
+                <Link href="/reviews" onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-accent text-sm font-display font-bold uppercase tracking-widest transition-colors">
                   Reviews
-                </a>
-                <a href="/gallery" className="text-white hover:text-accent text-sm font-display font-bold uppercase tracking-widest transition-colors">
+                </Link>
+                <Link href="/gallery" onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-accent text-sm font-display font-bold uppercase tracking-widest transition-colors">
                   Gallery
-                </a>
-                <a href="/faq" className="text-white hover:text-accent text-sm font-display font-bold uppercase tracking-widest transition-colors">
+                </Link>
+                <Link href="/faq" onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-accent text-sm font-display font-bold uppercase tracking-widest transition-colors">
                   FAQ
-                </a>
-                <a href="/sponsors" className="text-white hover:text-accent text-sm font-display font-bold uppercase tracking-widest transition-colors">
+                </Link>
+                <Link href="/sponsors" onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-accent text-sm font-display font-bold uppercase tracking-widest transition-colors">
                   Sponsors
-                </a>
+                </Link>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </motion.header>
+
 
 
     </>

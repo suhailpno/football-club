@@ -304,11 +304,93 @@ export default function Hero() {
 
                 </div>
 
-                {/* Right Side: Hidden on mobile */}
-                <div className="hidden lg:flex justify-end items-center">
-                  {/* Desktop graphics */}
+                {/* Right Side: Visual graphics to populate desktop space */}
+                <div className="hidden lg:flex justify-end items-center relative z-10">
+                  <div className="w-full max-w-md bg-background/40 backdrop-blur-xl border border-white/15 rounded-3xl p-7 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative overflow-hidden animate-float">
+                    {/* Inner glowing accent */}
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
+                    
+                    {/* Dashboard Header */}
+                    <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                      <div className="flex flex-col">
+                        <span className="text-[10px] font-display font-black tracking-[0.2em] text-accent">LIVE METRICS</span>
+                        <span className="text-white font-display font-bold text-sm tracking-wide mt-0.5">PLAYER TRACKING DASHBOARD</span>
+                      </div>
+                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent/10 border border-accent/20">
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+                        </span>
+                        <span className="text-[8px] font-display font-bold tracking-widest text-accent uppercase">SYNCED</span>
+                      </div>
+                    </div>
+
+                    {/* Overall Score Circle + Headline Stats */}
+                    <div className="flex items-center gap-6 mb-7 bg-surface/50 border border-white/5 rounded-2xl p-4">
+                      <div className="relative w-16 h-16 flex items-center justify-center rounded-full bg-background/60 border border-accent/30 shadow-[0_0_15px_rgba(95,194,211,0.2)]">
+                        <svg className="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                          <path
+                            className="text-white/10"
+                            strokeWidth="2.5"
+                            stroke="currentColor"
+                            fill="none"
+                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                          />
+                          <path
+                            className="text-accent"
+                            strokeWidth="2.5"
+                            strokeDasharray="92.5, 100"
+                            strokeLinecap="round"
+                            stroke="currentColor"
+                            fill="none"
+                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                          />
+                        </svg>
+                        <span className="text-white font-display font-black text-sm">92.5</span>
+                      </div>
+                      <div className="flex flex-col">
+                        <span className="text-[9px] font-display font-bold tracking-widest text-foreground-3 uppercase">ACADEMY INDEX</span>
+                        <span className="text-white font-display font-black text-lg">ELITE RATING</span>
+                        <span className="text-[10px] text-accent font-semibold mt-0.5">Top 5% of National Pool</span>
+                      </div>
+                    </div>
+
+                    {/* Skill Bars */}
+                    <div className="space-y-4">
+                      {[
+                        { name: "Technical Precision", val: 94, color: "bg-accent" },
+                        { name: "Tactical IQ & Positions", val: 88, color: "bg-steel-azure-400" },
+                        { name: "Explosive SAQ Speed", val: 92, color: "bg-coffee-bean-400" },
+                        { name: "Mental Resiliency", val: 95, color: "bg-light-cyan-300" }
+                      ].map((skill, index) => (
+                        <div key={index} className="space-y-1">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="text-foreground-2 font-display font-medium">{skill.name}</span>
+                            <span className="text-white font-display font-bold">{skill.val}%</span>
+                          </div>
+                          <div className="w-full h-1.5 bg-background/50 rounded-full overflow-hidden border border-white/5">
+                            <div className={`h-full rounded-full ${skill.color}`} style={{ width: `${skill.val}%` }} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Recent Feed/Milestones */}
+                    <div className="mt-6 pt-5 border-t border-white/10 space-y-2">
+                      <span className="text-[9px] font-display font-black tracking-widest text-foreground-3 uppercase block mb-1">RECENT ACCOMPLISHMENTS</span>
+                      <div className="flex items-center justify-between text-[10px] bg-background/30 rounded-lg p-2 border border-white/5">
+                        <span className="text-foreground-2">🏆 1v1 Dominance Challenge</span>
+                        <span className="text-accent font-bold uppercase">GOLD TIER</span>
+                      </div>
+                      <div className="flex items-center justify-between text-[10px] bg-background/30 rounded-lg p-2 border border-white/5">
+                        <span className="text-foreground-2">⚡ SAQ Acceleration Assessment</span>
+                        <span className="text-light-cyan-400 font-bold uppercase">98th PCTL</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
+
             </Container>
           </div>
         </div>
